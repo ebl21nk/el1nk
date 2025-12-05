@@ -32,19 +32,14 @@ class CS2Bot(commands.Bot):
         
         test_channel = self.get_channel(CHANNEL_ID)
         if test_channel:
-             await test_channel.send("✅ Тест канала пройден! Бот может писать.")
+             await test_channel.send("✅ Бот запущен на Railway. Начинаю отслеживание по именам.")
         else:
              print(f"КРИТИЧЕСКАЯ ОШИБКА: Канал с ID {CHANNEL_ID} не найден. Проверьте ID!")
 
         self.update_status.start()
 
-    @commands.command()
-    async def ping(self, ctx):
-        await ctx.send('Я жив и могу писать в этот канал!')
-        print('УСПЕХ: Команда !ping была выполнена.')
-
     async def get_server_data(self):
-        # Используем только базовые функции
+        # Используем только базовые функции, так как Steam ID недоступен
         info = a2s.info(server_address, timeout=5.0)
         players = a2s.players(server_address, timeout=5.0)
         
@@ -68,7 +63,7 @@ class CS2Bot(commands.Bot):
             total_players = len(player_list)
             max_players = info.max_players
             
-            # --- ФИЛЬТРАЦИЯ ПО ИМЕНАМ (Единственный рабочий метод в вашем окружении) ---
+            # --- ФИЛЬТРАЦИЯ ПО ИМЕНАМ ---
             friend_players = [
                 p for p in player_list 
                 if (p.name in FRIEND_NAMES) and p.name
